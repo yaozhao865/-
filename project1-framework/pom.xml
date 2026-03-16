@@ -1,0 +1,46 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.xhu</groupId>
+        <artifactId>project1</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+    </parent>
+
+    <groupId>com.xhu</groupId>
+    <artifactId>project1-framework</artifactId>
+
+    <!--<artifactId>这个标签，-->
+    <packaging>pom</packaging>
+    <!--打包方式的不同，其中源代码的方式也不同，在这里的
+    pom管理的是聚合类的功能模块,下级文件是分支的模块，原生src需要删除-->
+    <description>平台基础设施层：封装一些常用功能，供各个业务线拿来即用</description>
+    <modules>
+        <module>project1-common</module>
+        <module>project1-spring-boot-starter-biz-operationglog</module>
+    </modules>
+
+    <name>project1-framework</name>
+    <url>http://maven.apache.org</url>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.xhu</groupId>
+                <artifactId>project1-common</artifactId>
+                <version>${revision}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+</project>
